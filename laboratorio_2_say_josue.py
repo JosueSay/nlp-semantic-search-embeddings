@@ -44,62 +44,62 @@ DIRECTORIO_MODELOS = RAIZ_PROYECTO / "models"
 # Dominio: servicios bancarios (atencion al cliente).
 CORPUS = [
     # Tarjetas
-    "Mi tarjeta de credito fue rechazada al pagar en el supermercado.",
-    "No recuerdo el NIP de mi tarjeta de debito.",
+    "Mi tarjeta de crédito fue rechazada al pagar en el supermercado.",
+    "No recuerdo el NIP de mi tarjeta de débito.",
     "Necesito reportar el robo de mi tarjeta y bloquearla de inmediato.",
-    "Solicito un aumento del limite de credito de mi tarjeta.",
-    "La tarjeta se quedo atrapada dentro del cajero automatico.",
+    "Solicito un aumento del límite de crédito de mi tarjeta.",
+    "La tarjeta se quedó atrapada dentro del cajero automático.",
 
     # Acceso y seguridad
-    "No puedo ingresar a la banca en linea desde mi computadora.",
+    "No puedo ingresar a la banca en línea desde mi computadora.",
     "El sistema me obliga a restablecer mi clave de acceso cada mes.",
-    "Recibi un correo sospechoso que solicita mis datos bancarios.",
-    "Deseo activar la autenticacion de dos factores en mi cuenta.",
-    "Alguien realizo compras que yo no autorice con mi cuenta.",
+    "Recibí un correo sospechoso que solicita mis datos bancarios.",
+    "Deseo activar la autenticación de dos factores en mi cuenta.",
+    "Alguien realizó compras que yo no autoricé con mi cuenta.",
 
     # Transferencias y pagos
     "La transferencia a otro banco aparece como pendiente desde ayer.",
     "Necesito enviar dinero a una cuenta en el extranjero.",
-    "Quiero programar el pago automatico de la factura de electricidad.",
-    "Me cobraron dos veces la misma compra en linea.",
-    "El cajero no entrego el efectivo pero el monto fue debitado de mi cuenta.",
+    "Quiero programar el pago automático de la factura de electricidad.",
+    "Me cobraron dos veces la misma compra en línea.",
+    "El cajero no entregó el efectivo pero el monto fue debitado de mi cuenta.",
 
     # Cuentas
     "Quiero abrir una cuenta de ahorro para mi hijo menor de edad.",
-    "Solicito el estado de cuenta de los ultimos tres meses.",
-    "Cual es el saldo disponible en mi cuenta monetaria?",
+    "Solicito el estado de cuenta de los últimos tres meses.",
+    "¿Cuál es el saldo disponible en mi cuenta monetaria?",
     "Deseo cerrar mi cuenta y retirar el saldo restante.",
-    "Necesito actualizar mi numero de telefono en los registros del banco.",
+    "Necesito actualizar mi número de teléfono en los registros del banco.",
 
     # Prestamos
-    "Quiero conocer la tasa de interes de un prestamo personal.",
-    "Cuanto debo pagar este mes por mi credito hipotecario?",
-    "Solicito refinanciar la deuda de mi prestamo vehicular.",
+    "Quiero conocer la tasa de interés de un préstamo personal.",
+    "¿Cuánto debo pagar este mes por mi crédito hipotecario?",
+    "Solicito refinanciar la deuda de mi préstamo vehicular.",
 
     # Inversiones
-    "Me interesa colocar mis fondos en un deposito a plazo fijo.",
-    "Cual es el rendimiento anual de los fondos de inversion?",
+    "Me interesa colocar mis fondos en un depósito a plazo fijo.",
+    "¿Cuál es el rendimiento anual de los fondos de inversión?",
 
     # Canales de atencion
-    "La aplicacion movil del banco se cierra al abrir el menu principal.",
-    "Que agencias bancarias atienden los sabados por la manana?",
+    "La aplicación móvil del banco se cierra al abrir el menú principal.",
+    "¿Qué agencias bancarias atienden los sábados por la mañana?",
 
     # Distractores fuera de dominio
-    "La cafeteria del edificio corporativo cambio su horario de atencion.",
-    "El clima estara lluvioso durante toda la tarde.",
+    "La cafetería del edificio corporativo cambió su horario de atención.",
+    "El clima estará lluvioso durante toda la tarde.",
 ]
 
 
 # Consultas de prueba.
 CONSULTAS = [
-    "olvide la clave secreta de mi plastico",
+    "olvidé la clave secreta de mi plástico",
     "me robaron la billetera con todo adentro",
-    "el aparato no me dio el dinero pero si me lo descontaron",
+    "el aparato no me dio el dinero pero sí me lo descontaron",
     "quiero que mis ahorros generen ganancias",
-    "intento de estafa que llego a mi bandeja de entrada",
-    "cuanto me falta por pagar de la casa",
-    "estado de cuenta de los ultimos meses",
-    "aumento de limite de credito",
+    "intento de estafa que llegó a mi bandeja de entrada",
+    "cuánto me falta por pagar de la casa",
+    "estado de cuenta de los últimos meses",
+    "aumento de límite de crédito",
 ]
 
 
@@ -276,7 +276,7 @@ def comparar_busquedas(
     print()
 
 # -----------------------------------------------------------------------------
-# 8. Programa Principal
+# 7. Programa Principal
 # -----------------------------------------------------------------------------
 
 def main() -> None:
