@@ -19,6 +19,7 @@ Ejecutar:
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Iterable
 import re
 
@@ -27,33 +28,78 @@ import numpy as np
 
 MODELO_EMBEDDINGS = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
+try:
+    RAIZ_PROYECTO = Path(__file__).resolve().parent
+except NameError:
+    RAIZ_PROYECTO = Path.cwd()
+
+# Carpeta local donde se guardan los pesos descargados de Hugging Face.
+DIRECTORIO_MODELOS = RAIZ_PROYECTO / "models"
+
 
 # -----------------------------------------------------------------------------
 # 1. Corpus De Prueba
 # -----------------------------------------------------------------------------
 
-# TODO: Modifique o amplie este corpus para incluir al menos 20 oraciones.
-# Recomendacion: use un dominio concreto, por ejemplo soporte tecnico,
-# biblioteca universitaria, servicios bancarios, salud o comercio electronico.
+# Dominio: servicios bancarios (atencion al cliente).
 CORPUS = [
-    "No puedo iniciar sesion en mi cuenta.",
-    "Olvide mi clave de acceso al sistema.",
-    "El usuario desea cambiar su contrasena.",
-    "La plataforma muestra un error al iniciar sesion.",
-    "El cliente quiere actualizar su correo electronico.",
-    "La factura fue enviada al correo registrado.",
-    "El pedido llegara manana por la tarde.",
-    "El sistema recomienda restablecer la clave.",
-    "La aplicacion movil no carga correctamente.",
-    "El clima estara lluvioso durante la tarde.",
+    # Tarjetas
+    "Mi tarjeta de credito fue rechazada al pagar en el supermercado.",
+    "No recuerdo el NIP de mi tarjeta de debito.",
+    "Necesito reportar el robo de mi tarjeta y bloquearla de inmediato.",
+    "Solicito un aumento del limite de credito de mi tarjeta.",
+    "La tarjeta se quedo atrapada dentro del cajero automatico.",
+
+    # Acceso y seguridad
+    "No puedo ingresar a la banca en linea desde mi computadora.",
+    "El sistema me obliga a restablecer mi clave de acceso cada mes.",
+    "Recibi un correo sospechoso que solicita mis datos bancarios.",
+    "Deseo activar la autenticacion de dos factores en mi cuenta.",
+    "Alguien realizo compras que yo no autorice con mi cuenta.",
+
+    # Transferencias y pagos
+    "La transferencia a otro banco aparece como pendiente desde ayer.",
+    "Necesito enviar dinero a una cuenta en el extranjero.",
+    "Quiero programar el pago automatico de la factura de electricidad.",
+    "Me cobraron dos veces la misma compra en linea.",
+    "El cajero no entrego el efectivo pero el monto fue debitado de mi cuenta.",
+
+    # Cuentas
+    "Quiero abrir una cuenta de ahorro para mi hijo menor de edad.",
+    "Solicito el estado de cuenta de los ultimos tres meses.",
+    "Cual es el saldo disponible en mi cuenta monetaria?",
+    "Deseo cerrar mi cuenta y retirar el saldo restante.",
+    "Necesito actualizar mi numero de telefono en los registros del banco.",
+
+    # Prestamos
+    "Quiero conocer la tasa de interes de un prestamo personal.",
+    "Cuanto debo pagar este mes por mi credito hipotecario?",
+    "Solicito refinanciar la deuda de mi prestamo vehicular.",
+
+    # Inversiones
+    "Me interesa colocar mis fondos en un deposito a plazo fijo.",
+    "Cual es el rendimiento anual de los fondos de inversion?",
+
+    # Canales de atencion
+    "La aplicacion movil del banco se cierra al abrir el menu principal.",
+    "Que agencias bancarias atienden los sabados por la manana?",
+
+    # Distractores fuera de dominio
+    "La cafeteria del edificio corporativo cambio su horario de atencion.",
+    "El clima estara lluvioso durante toda la tarde.",
 ]
 
 
-# TODO: Agregue al menos 5 consultas de prueba.
+# Consultas de prueba.
 CONSULTAS = [
-    "problemas con mi contrasena",
-    "no puedo entrar a mi cuenta",
-    "quiero cambiar mi email",
+    "olvide la clave secreta de mi plastico",
+    "me robaron la billetera con todo adentro",
+    "el aparato no me dio el dinero pero si me lo descontaron",
+    "quiero que mis ahorros generen ganancias",
+    "intento de estafa que llego a mi bandeja de entrada",
+    "cuanto me falta por pagar de la casa",
+    "estado de cuenta de los ultimos meses",
+    "aumento de limite de credito",
 ]
 
 
@@ -61,8 +107,14 @@ CONSULTAS = [
 # 2. Utilidades De Instalacion
 # -----------------------------------------------------------------------------
 
-def cargar_modelo(nombre_modelo: str):
+def cargar_modelo(nombre_modelo: str, directorio_cache: Path = DIRECTORIO_MODELOS):
     """Carga un modelo de sentence-transformers.
+
+    Los pesos se descargan en directorio_cache (por defecto models/) en lugar
+    de la cache global del usuario, para que el modelo viva junto al proyecto
+    y se pueda borrar sin afectar otros entornos.
+
+    La descarga solo ocurre la primera vez; despues el modelo se lee del disco.
 
     Si la dependencia no esta instalada, muestra una instruccion clara.
     """
@@ -78,7 +130,8 @@ def cargar_modelo(nombre_modelo: str):
         )
         raise SystemExit(mensaje) from exc
 
-    return SentenceTransformer(nombre_modelo)
+    directorio_cache.mkdir(parents=True, exist_ok=True)
+    return SentenceTransformer(nombre_modelo, cache_folder=str(directorio_cache))
 
 
 # -----------------------------------------------------------------------------
@@ -222,47 +275,13 @@ def comparar_busquedas(
     imprimir_resultados_keyword(consulta, resultados_keyword)
     print()
 
-
-# -----------------------------------------------------------------------------
-# 7. Ejercicios Para Estudiantes
-# -----------------------------------------------------------------------------
-
-def ejercicio_1_ampliar_corpus():
-    """TODO para estudiantes.
-
-    Amplie CORPUS hasta tener al menos 20 oraciones.
-    Use un dominio claro y coherente.
-    """
-    pass
-
-
-def ejercicio_2_agregar_consultas():
-    """TODO para estudiantes.
-
-    Agregue al menos 5 consultas.
-    Incluya consultas que no compartan palabras exactas con la respuesta esperada.
-    """
-    pass
-
-
-def ejercicio_3_analizar_resultados():
-    """TODO para estudiantes.
-
-    En su informe, responda:
-    1. En que consulta funciono mejor la busqueda semantica?
-    2. En que consulta funciono mejor keyword search?
-    3. Que resultado fue inesperado?
-    4. Que cambiaria del corpus para mejorar la busqueda?
-    """
-    pass
-
-
 # -----------------------------------------------------------------------------
 # 8. Programa Principal
 # -----------------------------------------------------------------------------
 
 def main() -> None:
     print("Cargando modelo de embeddings...")
+    print(f"Cache local del modelo: {DIRECTORIO_MODELOS}")
     modelo = cargar_modelo(MODELO_EMBEDDINGS)
 
     print("Generando embeddings del corpus...")
